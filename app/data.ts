@@ -1,7 +1,9 @@
 export const portfolioData = {
   name: "Roger Moore A. Sangol",
   title: "Full-Stack Developer",
+  tagline: "React Native, Next.js, and cloud-based microservices",
   location: "Bagong Silang, Caloocan City, Philippines",
+  timeZone: "Asia/Manila",
   email: "rogermooresangol@gmail.com",
   phone: "+639935171690",
   calendly: "https://calendly.com/rogermooresangol",

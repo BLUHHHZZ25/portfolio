@@ -10,7 +10,9 @@
 |-------|-------|
 | Name | Roger Moore A. Sangol |
 | Title | Full-Stack Developer |
+| Tagline | React Native, Next.js, and cloud-based microservices _(from the bio's first sentence)_ |
 | Location | Bagong Silang, Caloocan City, Philippines |
+| Time zone | Asia/Manila (UTC+8) |
 | Email | rogermooresangol@gmail.com |
 | Phone | +639935171690 |
 | Resume | [roger_2026.pdf](https://fmblbxbwvaemmzhuiwou.supabase.co/storage/v1/object/public/portfolio/roger_2026.pdf) |

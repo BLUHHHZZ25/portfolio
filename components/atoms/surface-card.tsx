@@ -18,9 +18,9 @@ export function SurfaceCard({
   return (
     <As
       className={cn(
-        "surface rounded-2xl overflow-hidden",
+        "surface rounded-lg overflow-hidden",
         hover && "surface-hover",
-        padded && "p-6",
+        padded && "p-5",
         className,
       )}
       {...rest}

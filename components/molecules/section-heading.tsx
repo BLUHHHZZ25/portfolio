@@ -1,43 +1,27 @@
-import { cn } from "@/lib/utils"
+import { Link2 } from "lucide-react"
 
 type SectionHeadingProps = {
-  eyebrow: string
+  /** id of the section this heading belongs to; makes the title a permalink. */
+  anchor: string
   title: string
   description?: string
-  align?: "left" | "center"
-  className?: string
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-  className,
-}: SectionHeadingProps) {
+/** README-style heading: title over a full-width rule, with a permalink on hover. */
+export function SectionHeading({ anchor, title, description }: SectionHeadingProps) {
   return (
-    <div
-      className={cn(
-        "mb-12",
-        align === "center" && "text-center mx-auto max-w-2xl",
-        className,
-      )}
-    >
-      <p
-        data-reveal
-        className="text-xs font-mono text-[var(--primary)] tracking-[0.2em] uppercase mb-3 inline-flex items-center gap-2"
-      >
-        <span className="h-px w-8 bg-[var(--primary)]/60" />
-        {eyebrow}
-      </p>
-      <h2 data-reveal className="text-3xl md:text-4xl font-bold tracking-tight">
-        {title}
+    <div data-reveal className="mb-6">
+      <h2 className="border-b border-border pb-2 text-2xl font-semibold tracking-tight">
+        <a href={`#${anchor}`} className="group inline-flex items-center gap-2 rounded-sm">
+          {title}
+          <Link2
+            aria-hidden="true"
+            className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          />
+        </a>
       </h2>
       {description && (
-        <p
-          data-reveal
-          className="text-[var(--muted-foreground)] mt-3 max-w-xl text-base leading-relaxed"
-        >
+        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}

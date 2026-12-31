@@ -1,8 +1,9 @@
-import Image from "next/image"
 import { ExternalLink } from "lucide-react"
-import { IconLink } from "@/components/atoms/icon-link"
+import { FallbackImage } from "@/components/atoms/fallback-image"
 import { SurfaceCard } from "@/components/atoms/surface-card"
 import { Tag } from "@/components/atoms/tag"
+import { TechIcon } from "@/components/atoms/tech-icon"
+import { cn } from "@/lib/utils"
 
 type Project = {
   title: string
@@ -12,89 +13,68 @@ type Project = {
   link: string
 }
 
-type ProjectCardProps = { project: Project }
-
-function screenshotAlt({ title, stack }: Project) {
-  return `${title} — ${stack.slice(0, 3).join(", ")} project screenshot`
+type ProjectCardProps = {
+  project: Project
+  /** Wide layout with the image beside the text. */
+  featured?: boolean
 }
 
-/** Wide two-column card for the lead project. */
-export function FeaturedProjectCard({ project }: ProjectCardProps) {
+/** Stands in for a screenshot that fails to load: the project's logos on a dot grid. */
+function StackPlaceholder({ stack }: { stack: string[] }) {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center gap-5 bg-muted bg-dot-grid">
+      {stack.slice(0, 4).map(tech => (
+        <TechIcon key={tech} name={tech} size={32} />
+      ))}
+    </div>
+  )
+}
+
+export function ProjectCard({ project, featured = false }: ProjectCardProps) {
+  // "#" marks a project without a public page.
+  const hasLink = project.link !== "#"
+
   return (
     <SurfaceCard
       as="article"
       data-reveal
-      className="grid grid-cols-1 md:grid-cols-5 mb-6 group"
-      hover={false}
+      hover={hasLink}
+      className={cn("group relative flex flex-col", featured && "md:col-span-2 md:flex-row")}
     >
-      <div className="relative md:col-span-3 h-64 md:h-auto overflow-hidden">
-        <Image
+      <div
+        className={cn(
+          "relative aspect-video shrink-0 overflow-hidden border-b border-border",
+          featured && "md:aspect-auto md:w-1/2 md:border-b-0 md:border-r",
+        )}
+      >
+        <FallbackImage
           src={project.image}
-          alt={screenshotAlt(project)}
+          alt={`${project.title} — ${project.stack.slice(0, 3).join(", ")} project screenshot`}
           fill
-          sizes="(max-width: 768px) 100vw, 60vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes={featured ? "(max-width: 768px) 100vw, 420px" : "(max-width: 768px) 100vw, 400px"}
+          className="object-cover"
+          fallback={<StackPlaceholder stack={project.stack} />}
         />
-        <span className="absolute top-4 left-4 text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-full bg-[var(--background)]/80 backdrop-blur border border-[var(--border)]">
-          Featured
-        </span>
       </div>
-      <div className="md:col-span-2 p-6 md:p-8 flex flex-col justify-center gap-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-bold leading-tight">{project.title}</h3>
-          <IconLink
-            href={project.link}
-            label={`Open ${project.title}`}
-            external
-            className="hover:text-[var(--primary)] shrink-0 mt-1"
-          >
-            <ExternalLink className="w-4 h-4" />
-          </IconLink>
-        </div>
-        <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map(tech => (
-            <Tag key={tech} size="md">{tech}</Tag>
-          ))}
-        </div>
-      </div>
-    </SurfaceCard>
-  )
-}
-
-/** Standard card for the project grid. */
-export function ProjectCard({ project }: ProjectCardProps) {
-  return (
-    <SurfaceCard as="article" data-reveal className="group flex flex-col">
-      <div className="relative w-full h-48 overflow-hidden">
-        <Image
-          src={project.image}
-          alt={screenshotAlt(project)}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          loading="lazy"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 to-transparent" />
-      </div>
-      <div className="p-6 space-y-3 flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-bold leading-tight">{project.title}</h3>
-          <IconLink
-            href={project.link}
-            label={`Open ${project.title}`}
-            external
-            className="hover:text-[var(--primary)] shrink-0 mt-0.5"
-          >
-            <ExternalLink className="w-4 h-4" />
-          </IconLink>
-        </div>
-        <p className="text-sm text-[var(--muted-foreground)] leading-relaxed flex-1">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-1.5 pt-1">
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="text-base font-semibold leading-snug">
+          {hasLink ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 transition-colors after:absolute after:inset-0 group-hover:text-primary"
+            >
+              {project.title}
+              <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          ) : (
+            project.title
+          )}
+        </h3>
+        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+        <div className="flex flex-wrap gap-1.5">
           {project.stack.map(tech => (
             <Tag key={tech}>{tech}</Tag>
           ))}

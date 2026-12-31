@@ -54,8 +54,8 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center py-12 gap-3 text-center">
-        <CheckCircle className="w-10 h-10 text-emerald-500" />
+      <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border py-12 text-center" role="status">
+        <CheckCircle className="w-10 h-10 text-emerald-600" />
         <p className="text-lg font-semibold">Message sent!</p>
         <p className="text-sm text-[var(--muted-foreground)]">
           Thanks for reaching out — I&apos;ll get back to you soon.
@@ -107,7 +107,7 @@ export function ContactForm() {
       </FormField>
 
       {status === "error" && (
-        <div className="flex items-center gap-2 text-sm text-red-500">
+        <div className="flex items-center gap-2 text-sm text-red-700 dark:text-red-400" role="alert">
           <AlertCircle className="w-4 h-4 shrink-0" />
           Something went wrong. Please try again or email me directly.
         </div>
