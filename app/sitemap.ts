@@ -1,15 +1,9 @@
 import type { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/site"
+import { portfolioData } from "./data"
 
-const siteUrl = "https://www.murrzzz.xyz"
-
+// Google ignores <priority> and <changefreq>, and only trusts <lastmod> when it
+// matches real edits, so this uses the content date rather than the build time.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  return [
-    {
-      url: siteUrl,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ]
+  return [{ url: siteUrl, lastModified: portfolioData.updatedAt }]
 }

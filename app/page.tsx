@@ -13,10 +13,15 @@ import { ProfileSidebar } from "@/components/organisms/profile-sidebar"
 import { Projects } from "@/components/organisms/projects"
 import { Skills } from "@/components/organisms/skills"
 import { githubLogin } from "@/lib/github"
+import { structuredData } from "./structured-data"
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main className="mx-auto grid w-full max-w-[1216px] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[256px_minmax(0,1fr)] lg:gap-10 lg:py-0">
         <SpeedInsights />
