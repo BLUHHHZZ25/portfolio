@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import { images } from "@/public/images"
-import { BRAND_STOPS, LOGO_R_PATH } from "@/lib/logo"
+import { LOGO_ICON_COLORS, LOGO_PATH, LOGO_VIEWBOX } from "@/lib/logo"
 import { siteUrl } from "@/lib/site"
 import { portfolioData } from "./data"
 
@@ -34,23 +34,8 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#9aa5b1" }}>
-          <svg width="56" height="56" viewBox="0 0 32 32">
-            <defs>
-              <linearGradient id="b" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                {BRAND_STOPS.map(({ offset, color }) => (
-                  <stop key={offset} offset={offset} stopColor={color} />
-                ))}
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="32" height="32" rx="8" fill="url(#b)" />
-            <path
-              d={LOGO_R_PATH}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+          <svg width="44" height="44" viewBox={LOGO_VIEWBOX}>
+            <path d={LOGO_PATH} fill={LOGO_ICON_COLORS.mark} fillRule="evenodd" />
           </svg>
           {new URL(siteUrl).hostname.replace("www.", "")}
         </div>

@@ -1,70 +1,21 @@
-"use client"
-
-import { useId } from "react"
 import { cn } from "@/lib/utils"
-import { LOGO_R_PATH } from "@/lib/logo"
+import { LOGO_PATH, LOGO_VIEWBOX } from "@/lib/logo"
 
-/**
- * Brand mark: a monoline "R" monogram set in a frosted brand-gradient chip.
- * Self-contained SVG (fixed gradients, not theme tokens) so it reads on any
- * background — transparent navbar, footer, OG image. Matches the next/og routes.
- * Gradient ids are per-instance (useId) so multiple <Logo>s on one page don't
- * collide into duplicate DOM ids.
- */
-export function LogoMark({ className, title = "roger.dev" }: { className?: string; title?: string }) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "")
-  const brandId = `logoBrand-${uid}`
-  const glossId = `logoGloss-${uid}`
+/** The block "R", in the current text color. Decorative: always pair it with a text label. */
+export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} role="img" aria-label={title}>
-      <defs>
-        <linearGradient id={brandId} x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="50%" stopColor="#a855f7" />
-          <stop offset="100%" stopColor="#ec4899" />
-        </linearGradient>
-        <linearGradient id={glossId} x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="60%" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {/* Gradient chip + glass gloss + inner highlight ring */}
-      <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill={`url(#${brandId})`} />
-      <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill={`url(#${glossId})`} />
-      <rect
-        x="1.25"
-        y="1.25"
-        width="29.5"
-        height="29.5"
-        rx="7.75"
-        fill="none"
-        stroke="#ffffff"
-        strokeOpacity="0.28"
-        strokeWidth="1"
-      />
-      {/* Monogram */}
-      <path
-        d={LOGO_R_PATH}
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox={LOGO_VIEWBOX} className={className} aria-hidden="true">
+      <path d={LOGO_PATH} fill="currentColor" fillRule="evenodd" />
     </svg>
   )
 }
 
-/** Mark + "roger.dev" wordmark, used in the navbar and footer. */
-export function Logo({ className, showWordmark = true }: { className?: string; showWordmark?: boolean }) {
+/** Mark + name, used in the navbar. */
+export function Logo({ name, className }: { name: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark className="size-7 shrink-0" />
-      {showWordmark && (
-        <span className="font-mono text-sm font-semibold tracking-tight">
-          roger<span className="text-muted-foreground">.dev</span>
-        </span>
-      )}
+    <span className={cn("inline-flex items-center gap-2 text-foreground", className)}>
+      <LogoMark className="size-[22px] shrink-0" />
+      <span className="text-[15px] font-semibold tracking-tight">{name}</span>
     </span>
   )
 }
