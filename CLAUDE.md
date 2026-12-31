@@ -149,6 +149,11 @@ npm run lint:fix   # ESLint with auto-fix (import order, type imports, self-clos
 npm run typecheck  # tsc --noEmit
 ```
 
+## CI
+
+- `.github/workflows/ci.yml` runs `lint` and `typecheck` in parallel on every PR and on pushes to `main`. Vercel's own check covers the production build.
+- `.github/dependabot.yml` is security-only: vulnerable packages get one grouped PR, and routine version bumps are off (`open-pull-requests-limit: 0`). Alerts and security updates are switched on in the GitHub repo settings, not in this file.
+
 ## Notes
 
 - Single-page portfolio — no routing beyond `/`.
