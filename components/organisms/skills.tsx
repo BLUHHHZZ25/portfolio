@@ -1,8 +1,8 @@
-import Image from "next/image"
 import { portfolioData } from "@/app/data"
 import { svgs } from "@/public/svgs"
-import { SurfaceCard } from "@/components/ui/surface-card"
-import { SectionHeading } from "@/components/ui/section-heading"
+import { SurfaceCard } from "@/components/atoms/surface-card"
+import { SectionHeading } from "@/components/molecules/section-heading"
+import { SkillPill } from "@/components/molecules/skill-pill"
 
 const iconMap: Record<string, string> = {
   JavaScript: svgs.javascript,
@@ -41,22 +41,6 @@ const categoryAccent: Record<string, string> = {
   "CMS & Builders": "#06b6d4",
 }
 
-function SkillPill({ skill }: { skill: string }) {
-  const icon = iconMap[skill]
-  return (
-    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]/60 backdrop-blur text-sm font-medium transition-colors hover:border-[var(--primary)]/40 hover:bg-[var(--muted)]/50">
-      {icon ? (
-        <Image src={icon} alt="" width={18} height={18} loading="lazy" aria-hidden="true" />
-      ) : (
-        <span className="inline-flex w-[18px] h-[18px] items-center justify-center rounded bg-[var(--muted)] text-[9px] font-bold text-[var(--muted-foreground)]">
-          {skill.slice(0, 2).toUpperCase()}
-        </span>
-      )}
-      <span className="text-[var(--foreground)]">{skill}</span>
-    </div>
-  )
-}
-
 export function Skills() {
   const categories = Object.entries(portfolioData.skills)
 
@@ -90,7 +74,7 @@ export function Skills() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {skills.map(skill => (
-                  <SkillPill key={skill} skill={skill} />
+                  <SkillPill key={skill} skill={skill} icon={iconMap[skill]} />
                 ))}
               </div>
             </SurfaceCard>

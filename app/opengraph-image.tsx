@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
-import { portfolioData } from "./data"
 import { LOGO_R_PATH } from "@/lib/logo"
+import { portfolioData } from "./data"
 
 export const alt = "Roger Moore Sangol — Full-Stack Developer"
 export const size = { width: 1200, height: 630 }
