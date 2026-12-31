@@ -12,7 +12,7 @@ Personal portfolio website for **Roger Moore A. Sangol**, Full-Stack Developer. 
 
 - **Framework:** Next.js 16 (App Router)
 - **UI:** React 19, TailwindCSS v4, Radix UI, Lucide React
-- **Animation:** GSAP + `@gsap/react` (`useGSAP`, ScrollTrigger) for scroll reveals; the banner route is a CSS animation. Framer Motion (`motion/react`) is only imported by unused components (`gradient-text.tsx`, `generate-text-effect.tsx`).
+- **Animation:** GSAP + ScrollTrigger for scroll reveals, loaded after the page is idle; the banner route is a CSS animation. Framer Motion (`motion/react`) is only imported by unused components (`gradient-text.tsx`, `generate-text-effect.tsx`).
 - **Language:** TypeScript
 - **Styling utilities:** clsx, tailwind-merge, class-variance-authority
 
@@ -101,7 +101,7 @@ Imports only point downward: `app → organisms → molecules → atoms → lib 
 - **Section chrome is shared too:** start each section with `<SectionHeading anchor title description>`, where `anchor` is the section's id. `<GsapReveal>` in `page.tsx` wraps the README panel and uses GSAP `ScrollTrigger.batch` to fade in every descendant marked `data-reveal`. To make a new element reveal on scroll, add `data-reveal` to it — no per-component JS.
 - **GitHub activity is real data, never hardcoded.** `getContributions()` reads the public calendar page on GitHub (the API needs a token for it), so `/` is ISR and revalidates every six hours. It returns `null` on any failure and `activity.tsx` then shows a link to the profile instead. If the graph disappears in production, GitHub's markup probably changed: fix `parseContributions()`.
 - **Heatmap colors** (`--graph-0..4`) are a one-hue ramp checked for contrast and even steps in each theme. Don't swap in arbitrary blues.
-- **Animation conventions:** all GSAP runs through `@gsap/react`'s `useGSAP` (auto-scoped cleanup, layout-effect init so nothing flashes and content stays visible with JS off) and is gated on `gsap.matchMedia("(prefers-reduced-motion: no-preference)")` so reduced-motion users get no tweens. CSS animations in `globals.css` each have a `prefers-reduced-motion` override.
+- **Animation conventions:** `gsap-reveal.tsx` is the only file that uses GSAP, and it loads it with `import()` once the page is idle. Don't import `gsap` at the top of a file: that puts about 45 KB back into the initial load. Reveals only ever hide elements that are still below the screen, because hiding visible content makes it flash. Tweens are gated on `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`, and CSS animations in `globals.css` each have a `prefers-reduced-motion` override.
 - Use `cn()` from `lib/utils.ts` for conditional class merging. Order matters: put `text-<size>` **before** `leading-*`, because tailwind-merge drops a `leading-*` that comes before a font size.
 
 ## Section Order (page.tsx)
@@ -155,5 +155,6 @@ npm run typecheck  # tsc --noEmit
 
 ## Performance gotchas (learned the hard way)
 
+- **Keep the contribution graph's cells out of React's way.** It draws one SVG path per color inside a memoized `Heatmap`, and finds the hovered day from pointer coordinates. One element per day doubled the page's DOM and re-rendered 370 cells on every mouse move.
 - **Never pass `unoptimized` to `next/image`** (lint error) in projects/skills/profile cards unless there's a specific reason — it bypasses AVIF/WebP conversion, sizing, and caching and is the main way this site has regressed in the past.
 - **Only use `"use client"` when a component actually has client state/effects.** Everything is a server component unless marked `(client)` in the project structure above; keep it that way.

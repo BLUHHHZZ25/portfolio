@@ -38,7 +38,8 @@ export function ProfileSidebar() {
             src={images.avatar}
             alt={`Portrait of ${name}`}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(max-width: 1024px) 280px, 560px"
             className="origin-[44%_12%] scale-[2.2] object-cover"
           />

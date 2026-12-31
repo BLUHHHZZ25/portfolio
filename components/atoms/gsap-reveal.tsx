@@ -1,11 +1,6 @@
 "use client"
 
-import { useRef } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useGSAP } from "@gsap/react"
-
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+import { useEffect, useRef } from "react"
 
 type GsapRevealProps = {
   children: React.ReactNode
@@ -14,41 +9,62 @@ type GsapRevealProps = {
 }
 
 /**
- * Scroll-triggered reveal driven by GSAP ScrollTrigger.
- * Animates every descendant marked `data-reveal` up + fade as it enters the
- * viewport, staggering elements that enter together. Replaces the old
- * IntersectionObserver <Reveal>. Reduced motion is honored via gsap.matchMedia:
- * under it, no tweens are created and content renders at its natural state.
+ * Fades in every descendant marked `data-reveal` as it scrolls into view.
+ *
+ * GSAP is loaded after the page is idle, so it never delays the first render.
+ * Only elements still below the screen are hidden: hiding ones the visitor can
+ * already see would make them flash. Without JS, or with reduced motion, nothing
+ * is hidden at all.
  */
 export function GsapReveal({ children, className, as: As = "div" }: GsapRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      const items = gsap.utils.toArray<HTMLElement>("[data-reveal]", ref.current)
-      if (items.length === 0) return
+  useEffect(() => {
+    let cancelled = false
+    let cleanup: (() => void) | undefined
+
+    async function start() {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+      if (cancelled) return
+      gsap.registerPlugin(ScrollTrigger)
 
       const mm = gsap.matchMedia()
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Set the hidden start state during useGSAP's layout effect (before paint)
-        // so nothing flashes; elements below the fold stay hidden until scrolled to.
-        gsap.set(items, { opacity: 0, y: 28 })
-        ScrollTrigger.batch(items, {
-          start: "top 88%",
+        const below = gsap.utils
+          .toArray<HTMLElement>("[data-reveal]", ref.current)
+          .filter(el => el.getBoundingClientRect().top > window.innerHeight)
+        if (below.length === 0) return
+
+        gsap.set(below, { opacity: 0, y: 12 })
+        ScrollTrigger.batch(below, {
+          start: "top 96%",
+          once: true,
           onEnter: batch =>
             gsap.to(batch, {
               opacity: 1,
               y: 0,
-              duration: 0.6,
+              duration: 0.3,
               ease: "power2.out",
-              stagger: 0.08,
+              stagger: 0.04,
               overwrite: true,
+              clearProps: "opacity,transform",
             }),
         })
       })
-    },
-    { scope: ref },
-  )
+      cleanup = () => mm.revert()
+    }
+
+    // Safari has no requestIdleCallback.
+    const hasIdle = "requestIdleCallback" in window
+    const handle = hasIdle ? window.requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300)
+
+    return () => {
+      cancelled = true
+      if (hasIdle) window.cancelIdleCallback(handle as number)
+      else clearTimeout(handle)
+      cleanup?.()
+    }
+  }, [])
 
   return (
     <As ref={ref as React.RefObject<HTMLDivElement>} className={className}>
