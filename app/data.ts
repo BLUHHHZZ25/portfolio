@@ -83,12 +83,57 @@ export const portfolioData = {
       link: "https://play.google.com/store/apps/details?id=com.rapidoo_riderapp.production",
     },
     {
-      title: "eCommerce & Business Websites",
+      title: "Tala Notes",
       description:
-        "Custom eCommerce and business sites built for PH and international clients using Next.js, WordPress, and Webflow — with on-page SEO, performance optimization, and full responsiveness.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-      imageAlt: "Laptop showing a website analytics dashboard",
-      stack: ["Next.js", "WordPress", "TailwindCSS", "MySQL", "Webflow"],
+        "A workspace for notes, plans and databases, alone or with a team. People edit the same page together and see each other's cursors live, and one set of rows can be viewed eight ways, including board, table, calendar and timeline.",
+      image: images.projects.talaNotes,
+      imageAlt: "Tala Notes page with a launch checklist and a teammate's cursor in the text",
+      stack: ["Next.js", "TypeScript", "Supabase", "Yjs", "TailwindCSS"],
+      link: "#",
+    },
+    {
+      title: "Sukli Budget Tracker",
+      description:
+        "A budget tracker that shows what you earned, what you spent and what you spent it on, by day, week and month. Type an entry like a text message, such as “grab 180 yesterday”, and it works out the category and date. Works offline, with or without an account.",
+      image: images.projects.sukli,
+      imageAlt: "Sukli on a laptop and a phone, showing monthly spending with sample data",
+      stack: ["React", "TypeScript", "Vite", "PostgreSQL", "Better Auth"],
+      link: "https://sukli-brown.vercel.app",
+    },
+    {
+      title: "Mini World Shooter",
+      description:
+        "A 4 against 4 first-person shooter that runs in the browser, on a laptop or a phone. It has online matches, private lobbies, bots, eight maps and a co-op story mode for up to four players.",
+      image: images.projects.miniWorld,
+      imageAlt: "First-person view of a match in a desert town with three enemy soldiers",
+      stack: ["Next.js", "TypeScript", "Three.js", "Socket.IO"],
+      link: "https://mini-world-shooter.onrender.com",
+    },
+    {
+      title: "JIOMTC Attendance System",
+      description:
+        "Attendance and membership management for a church. Members check in by scanning a QR code at the door, and leaders manage services, groups and house churches, with each role seeing only what it should.",
+      image: images.projects.jiomtcAttendance,
+      imageAlt: "Sign-in page of the JIOMTC attendance system",
+      stack: ["Next.js", "TypeScript", "Supabase", "TailwindCSS", "TanStack Query"],
+      link: "https://attendance.jiomtc.online",
+    },
+    {
+      title: "Tala Office",
+      description:
+        "A live 3D office that shows what Claude Code agents are doing. Each session gets a character at a desk, and helpers walk in and sit down when work is handed to them. Comes with 33 customizable characters and 12 themes.",
+      image: images.projects.talaOffice,
+      imageAlt: "Isometric 3D office with characters working at desks and an activity list",
+      stack: ["React", "TypeScript", "Three.js", "Node.js", "Vite"],
+      link: "#",
+    },
+    {
+      title: "Chords Book",
+      description:
+        "Chord sheets for guitar, ukulele and piano that you can transpose, simplify, autoscroll and listen to. Players can write their own sheets, keep them private, or import them from ChordPro files.",
+      image: images.projects.chordsBook,
+      imageAlt: "Chord sheet in Chords Book for a demo song",
+      stack: ["Next.js", "TypeScript", "Supabase", "TailwindCSS"],
       link: "#",
     },
     {
@@ -115,6 +160,15 @@ export const portfolioData = {
         "Developed a fully responsive business website using WordPress and Elementor for a local company in the Philippines. The site allows customers to easily book services and inquire about products for sale, helping the business streamline customer interactions and increase engagement.",
       stack: ["Wordpress", "Elementor", "CSS", "HTML"],
       link: "https://upsavr.ph/",
+    },
+    {
+      title: "eCommerce & Business Websites",
+      description:
+        "Custom eCommerce and business sites built for PH and international clients using Next.js, WordPress, and Webflow — with on-page SEO, performance optimization, and full responsiveness.",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      imageAlt: "Laptop showing a website analytics dashboard",
+      stack: ["Next.js", "WordPress", "TailwindCSS", "MySQL", "Webflow"],
+      link: "#",
     },
   ],
 
