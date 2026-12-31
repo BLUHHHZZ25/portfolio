@@ -9,20 +9,12 @@ import { navLinks } from "@/lib/nav-links"
 import { cn } from "@/lib/utils"
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>("about")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-
-  useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 640) setMenuOpen(false)
+      if (window.innerWidth >= 768) setMenuOpen(false)
     }
     window.addEventListener("resize", onResize)
     return () => window.removeEventListener("resize", onResize)
@@ -35,59 +27,44 @@ export function Navbar() {
       .filter((el): el is HTMLElement => el !== null)
     if (sections.length === 0) return
 
+    // Fires when a section crosses a line 45% down the screen. The active section
+    // is then read from positions, so jumping past several at once stays correct.
     const observer = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActiveId(visible.target.id)
+      () => {
+        const line = window.innerHeight * 0.45
+        const current = sections.findLast(s => s.getBoundingClientRect().top <= line)
+        setActiveId((current ?? sections[0]).id)
       },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
+      { rootMargin: "-45% 0px -54% 0px" },
     )
     sections.forEach(s => observer.observe(s))
     return () => observer.disconnect()
   }, [])
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled || menuOpen
-          ? "glass-nav shadow-sm"
-          : "bg-transparent",
-      )}
-    >
-      <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a
-          href="#about"
-          aria-label="Home"
-          className="group inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
-        >
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1216px] items-center gap-8 px-4 sm:px-6">
+        <a href="#top" aria-label="Home" className="inline-flex rounded-md">
           <Logo />
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden sm:flex items-center gap-1">
+        <ul className="hidden h-full items-center gap-1 md:flex">
           {navLinks.map(link => {
             const isActive = activeId === link.id
             return (
-              <li key={link.href}>
+              <li key={link.href} className="flex h-full items-center">
                 <a
                   href={link.href}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative text-sm px-3 py-1.5 rounded-md transition-colors",
-                    isActive
-                      ? "text-[var(--foreground)]"
-                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                    "relative rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent",
+                    isActive ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {link.label}
                   {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-3 right-3 -bottom-0.5 h-[2px] rounded-full brand-gradient-bg"
-                    />
+                    <span aria-hidden="true" className="absolute inset-x-3 -bottom-[11px] h-0.5 bg-primary" />
                   )}
                 </a>
               </li>
@@ -95,32 +72,22 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={portfolioData.resume}
-            download
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-white brand-gradient-bg shadow-sm hover:opacity-90 transition-opacity"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Resume
-          </a>
-
+        <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
-
           <button
             type="button"
-            className="sm:hidden p-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
             onClick={() => setMenuOpen(prev => !prev)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </nav>
 
       {menuOpen && (
-        <ul className="sm:hidden px-6 pb-4 flex flex-col gap-1 glass-nav">
+        <ul className="flex flex-col gap-1 border-t border-border px-4 py-3 md:hidden">
           {navLinks.map(link => {
             const isActive = activeId === link.id
             return (
@@ -128,12 +95,10 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "block text-sm py-2 px-2 rounded-md transition-colors",
-                    isActive
-                      ? "text-[var(--foreground)] bg-[var(--muted)]"
-                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                    "block rounded-md px-3 py-2.5 text-base transition-colors",
+                    isActive ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {link.label}
@@ -146,10 +111,10 @@ export function Navbar() {
               href={portfolioData.resume}
               download
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-2 mt-2 px-3 py-2 rounded-md text-sm font-semibold text-white brand-gradient-bg"
+              className="mt-1 inline-flex items-center gap-2 rounded-md border border-border px-3 py-2.5 text-base font-medium"
             >
-              <Download className="w-4 h-4 shrink-0" />
-              Download Resume
+              <Download className="size-4 shrink-0" />
+              Download résumé
             </a>
           </li>
         </ul>

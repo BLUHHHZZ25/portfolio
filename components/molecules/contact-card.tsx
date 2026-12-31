@@ -1,34 +1,29 @@
 import type { LucideIcon } from "lucide-react"
-import { SurfaceCard } from "@/components/atoms/surface-card"
 
 type ContactCardProps = {
   icon: LucideIcon
   label: string
   value: string
-  /** Makes the whole card a link when set. */
   href?: string
 }
 
+/** Icon, label, and value on one row. The value links when `href` is set. */
 export function ContactCard({ icon: Icon, label, value, href }: ContactCardProps) {
-  const card = (
-    <SurfaceCard padded className="h-full">
-      <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
-          <Icon className="w-4 h-4" />
-        </div>
-        <div className="min-w-0">
-          <p className="text-xs text-[var(--muted-foreground)]">{label}</p>
-          <p className="text-sm font-medium truncate">{value}</p>
-        </div>
+  return (
+    <div className="flex items-start gap-3">
+      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground">
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-xs text-muted-foreground">{label}</p>
+        {href ? (
+          <a href={href} className="inline-block break-words py-1 text-sm font-medium transition-colors hover:text-primary">
+            {value}
+          </a>
+        ) : (
+          <p className="py-1 text-sm font-medium">{value}</p>
+        )}
       </div>
-    </SurfaceCard>
-  )
-
-  return href ? (
-    <a href={href} className="block focus-visible:outline-none">
-      {card}
-    </a>
-  ) : (
-    <div>{card}</div>
+    </div>
   )
 }

@@ -59,10 +59,10 @@ export function LogoMark({ className, title = "roger.dev" }: { className?: strin
 export function Logo({ className, showWordmark = true }: { className?: string; showWordmark?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark className="w-8 h-8 shrink-0 rounded-[8.5px] shadow-sm transition-[filter,transform] duration-200 group-hover:-translate-y-0.5 group-hover:drop-shadow-[0_4px_12px_rgba(168,85,247,0.45)]" />
+      <LogoMark className="size-7 shrink-0" />
       {showWordmark && (
         <span className="font-mono text-sm font-semibold tracking-tight">
-          roger<span className="brand-gradient-text">.dev</span>
+          roger<span className="text-muted-foreground">.dev</span>
         </span>
       )}
     </span>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import { portfolioData } from "./data";
 import "./globals.css";
 
@@ -8,6 +8,13 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-dm-sans",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
 });
 
 const siteUrl = "https://www.murrzzz.xyz";
@@ -115,10 +122,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`h-full antialiased ${dmSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`h-full antialiased ${dmSans.variable} ${jetBrainsMono.variable}`}>
       <head>
         {/* Set the theme class before first paint to avoid a flash of the wrong theme.
-            Mirrors the localStorage/prefers-color-scheme logic in navbar.tsx. */}
+            ThemeToggle reads the class this sets. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var c=document.documentElement.classList;c.toggle("dark",d);c.toggle("light",!d);}catch(e){}})();`,
