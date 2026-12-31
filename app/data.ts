@@ -119,10 +119,10 @@ export const portfolioData = {
       link: "https://attendance.jiomtc.online",
     },
     {
-      title: "Tala Office",
+      title: "Agents Virtual Office",
       description:
         "A live 3D office that shows what Claude Code agents are doing. Each session gets a character at a desk, and helpers walk in and sit down when work is handed to them. Comes with 33 customizable characters and 12 themes.",
-      image: images.projects.talaOffice,
+      image: images.projects.agentsVirtualOffice,
       imageAlt: "Isometric 3D office with characters working at desks and an activity list",
       stack: ["React", "TypeScript", "Three.js", "Node.js", "Vite"],
       link: "#",

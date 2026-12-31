@@ -93,7 +93,7 @@ Attendance and membership management for a church. Members check in by scanning 
 - **Stack:** Next.js, TypeScript, Supabase, TailwindCSS, TanStack Query
 - **Link:** https://attendance.jiomtc.online
 
-### Tala Office
+### Agents Virtual Office
 A live 3D office that shows what Claude Code agents are doing. Each session gets a character at a desk, and helpers walk in and sit down when work is handed to them. Comes with 33 customizable characters and 12 themes.
 - **Stack:** React, TypeScript, Three.js, Node.js, Vite
 - **Link:** _(none yet — placeholder `#`)_
