@@ -1,10 +1,11 @@
 "use client"
 
 import Image from "next/image"
+import { StatusDot } from "@/components/atoms/status-dot"
+import { SurfaceCard } from "@/components/atoms/surface-card"
+import { cn } from "@/lib/utils"
 import { images } from "@/public/images"
 import { svgs } from "@/public/svgs"
-import { cn } from "@/lib/utils"
-import { SurfaceCard } from "@/components/ui/surface-card"
 
 // Decorative floating badges around the photo, spread evenly around the
 // perimeter. Theme-aware frosted chips (.glass-badge). `mono` flags a near-black
@@ -47,10 +48,7 @@ export default function ProfileCard() {
 
           {/* Availability pill */}
           <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur border border-white/15">
-            <span className="relative flex w-2 h-2">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 pulse-dot" />
-              <span className="relative rounded-full w-2 h-2 bg-emerald-500" />
-            </span>
+            <StatusDot />
             <span className="text-[10px] font-medium tracking-wide text-white">
               Available for work
             </span>

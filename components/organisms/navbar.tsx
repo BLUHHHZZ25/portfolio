@@ -1,40 +1,17 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Download, Menu, Moon, Sun, X } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Download, Menu, X } from "lucide-react"
 import { portfolioData } from "@/app/data"
-import { Logo } from "@/components/ui/logo"
-
-const navLinks = [
-  { label: "About", href: "#about", id: "about" },
-  { label: "Experience", href: "#experience", id: "experience" },
-  { label: "Skills", href: "#skills", id: "skills" },
-  { label: "Projects", href: "#projects", id: "projects" },
-  { label: "Contact", href: "#contact", id: "contact" },
-]
+import { Logo } from "@/components/atoms/logo"
+import { ThemeToggle } from "@/components/molecules/theme-toggle"
+import { navLinks } from "@/lib/nav-links"
+import { cn } from "@/lib/utils"
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dark, setDark] = useState(false)
   const [activeId, setActiveId] = useState<string>("about")
-
-  useEffect(() => {
-    // The pre-paint script in layout.tsx already resolved and applied the theme
-    // to <html>; mirror that into React state. It can't run during SSR, so it
-    // must live in an effect rather than a state initializer.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDark(document.documentElement.classList.contains("dark"))
-  }, [])
-
-  const toggleTheme = () => {
-    const next = !dark
-    setDark(next)
-    document.documentElement.classList.toggle("dark", next)
-    document.documentElement.classList.toggle("light", !next)
-    localStorage.setItem("theme", next ? "dark" : "light")
-  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -128,15 +105,10 @@ export function Navbar() {
             Resume
           </a>
 
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="p-2 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-colors"
-          >
-            {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+          <ThemeToggle />
 
           <button
+            type="button"
             className="sm:hidden p-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
             onClick={() => setMenuOpen(prev => !prev)}
             aria-label="Toggle menu"

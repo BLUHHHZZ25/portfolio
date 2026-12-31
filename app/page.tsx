@@ -1,13 +1,13 @@
-import { Navbar } from "@/components/sections/navbar"
-import { Hero } from "@/components/sections/hero"
-import { Experience } from "@/components/sections/experience"
-import { Skills } from "@/components/sections/skills"
-import { Projects } from "@/components/sections/projects"
-import { Contact } from "@/components/sections/contact"
-import { Footer } from "@/components/sections/footer"
-import { GsapReveal } from "@/components/ui/gsap-reveal"
-import { ScrollToTop } from "@/components/ui/scroll-to-top"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GsapReveal } from "@/components/atoms/gsap-reveal"
+import { ScrollToTop } from "@/components/molecules/scroll-to-top"
+import { Contact } from "@/components/organisms/contact"
+import { Experience } from "@/components/organisms/experience"
+import { Footer } from "@/components/organisms/footer"
+import { Hero } from "@/components/organisms/hero"
+import { Navbar } from "@/components/organisms/navbar"
+import { Projects } from "@/components/organisms/projects"
+import { Skills } from "@/components/organisms/skills"
 
 export default function Page() {
   return (
