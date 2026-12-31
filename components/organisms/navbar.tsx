@@ -44,7 +44,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1216px] items-center gap-8 px-4 sm:px-6">
-        <a href="#top" aria-label="Home" className="inline-flex rounded-md">
+        <a href="#top" aria-label="roger.dev home" className="inline-flex rounded-md">
           <Logo />
         </a>
 

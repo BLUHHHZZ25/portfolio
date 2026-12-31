@@ -1,12 +1,24 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
-import { LOGO_R_PATH } from "@/lib/logo"
+import { images } from "@/public/images"
+import { BRAND_STOPS, LOGO_R_PATH } from "@/lib/logo"
+import { siteUrl } from "@/lib/site"
 import { portfolioData } from "./data"
 
-export const alt = "Roger Moore Sangol — Full-Stack Developer"
+const { location, name, seo, tagline, title } = portfolioData
+
+export const alt = seo.title
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-export default function OpengraphImage() {
+// Same zoom on the face as the profile sidebar: scale 2.2 from 44% / 12%.
+const PHOTO = 320
+const ZOOM = 2.2
+
+export default async function OpengraphImage() {
+  const photo = await readFile(join(process.cwd(), "public", images.avatar), "base64")
+
   return new ImageResponse(
     (
       <div
@@ -16,20 +28,18 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background:
-            "linear-gradient(135deg, #0a0f1e 0%, #111827 50%, #1a1f35 100%)",
-          color: "#e2e8f0",
-          fontFamily: "sans-serif",
+          padding: 72,
+          background: "#0d1117",
+          color: "#e6edf3",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#9aa5b1" }}>
           <svg width="56" height="56" viewBox="0 0 32 32">
             <defs>
               <linearGradient id="b" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#3b82f6" />
-                <stop offset="50%" stopColor="#a855f7" />
-                <stop offset="100%" stopColor="#ec4899" />
+                {BRAND_STOPS.map(({ offset, color }) => (
+                  <stop key={offset} offset={offset} stopColor={color} />
+                ))}
               </linearGradient>
             </defs>
             <rect x="0" y="0" width="32" height="32" rx="8" fill="url(#b)" />
@@ -42,76 +52,42 @@ export default function OpengraphImage() {
               strokeLinejoin="round"
             />
           </svg>
-          <div
-            style={{
-              fontSize: 24,
-              fontFamily: "monospace",
-              color: "#94a3b8",
-            }}
-          >
-            roger.dev
-          </div>
+          {new URL(siteUrl).hostname.replace("www.", "")}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div
-            style={{
-              fontSize: 24,
-              color: "#3b82f6",
-              fontFamily: "monospace",
-              textTransform: "uppercase",
-              letterSpacing: 4,
-            }}
-          >
-            Full-Stack Developer
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 680 }}>
+            <div style={{ fontSize: 64, lineHeight: 1.1, letterSpacing: -2 }}>{name}</div>
+            <div style={{ marginTop: 20, fontSize: 40, color: "#6ea8ff" }}>{title}</div>
+            <div style={{ marginTop: 16, fontSize: 28, lineHeight: 1.4, color: "#9aa5b1" }}>{tagline}</div>
           </div>
           <div
             style={{
-              fontSize: 88,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: -2,
-              backgroundImage:
-                "linear-gradient(90deg, #3b82f6, #a855f7, #ec4899)",
-              backgroundClip: "text",
-              color: "transparent",
+              display: "flex",
+              position: "relative",
+              width: PHOTO,
+              height: PHOTO,
+              borderRadius: PHOTO / 2,
+              border: "1px solid #2d3640",
+              overflow: "hidden",
             }}
           >
-            {portfolioData.name}
-          </div>
-          <div
-            style={{
-              fontSize: 28,
-              color: "#94a3b8",
-              maxWidth: 900,
-              lineHeight: 1.4,
-            }}
-          >
-            React Native · Next.js · FastAPI · AWS — building scalable mobile and web applications.
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            fontSize: 20,
-            color: "#94a3b8",
-          }}
-        >
-          {["React Native", "Next.js", "TypeScript", "FastAPI"].map(tag => (
-            <div
-              key={tag}
+            <img
+              src={`data:image/jpeg;base64,${photo}`}
+              alt=""
+              width={PHOTO * ZOOM}
+              height={PHOTO * ZOOM}
               style={{
-                border: "1px solid #1e293b",
-                borderRadius: 999,
-                padding: "8px 16px",
-                background: "rgba(255,255,255,0.03)",
+                position: "absolute",
+                left: -PHOTO * (ZOOM - 1) * 0.44,
+                top: -PHOTO * (ZOOM - 1) * 0.12,
               }}
-            >
-              {tag}
-            </div>
-          ))}
+            />
+          </div>
+        </div>
+
+        <div style={{ display: "flex", paddingTop: 28, borderTop: "1px solid #2d3640", fontSize: 26, color: "#9aa5b1" }}>
+          {location}
         </div>
       </div>
     ),

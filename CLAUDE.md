@@ -20,14 +20,15 @@ Personal portfolio website for **Roger Moore A. Sangol**, Full-Stack Developer. 
 
 ```
 ├── app/
-│   ├── layout.tsx          # Root layout — full SEO metadata + Person/WebSite JSON-LD, DM Sans font
+│   ├── layout.tsx          # Root layout — SEO metadata, theme script, fonts
 │   ├── page.tsx            # Composes all sections; wraps them in <GsapReveal>, mounts <ScrollToTop>
 │   ├── globals.css         # Global styles + CSS variables (theme tokens, surface/brand-gradient/reveal)
 │   ├── data.ts             # ALL portfolio content — edit only this file for content changes
+│   ├── structured-data.ts  # schema.org JSON-LD (ProfilePage + Person, WebSite), rendered by page.tsx
 │   ├── robots.ts           # generates /robots.txt (MetadataRoute.Robots)
 │   ├── sitemap.ts          # generates /sitemap.xml (MetadataRoute.Sitemap)
 │   ├── opengraph-image.tsx # 1200×630 OG image via next/og ImageResponse (uses portfolioData)
-│   ├── icon.tsx            # 32×32 favicon via next/og ImageResponse
+│   ├── icon.tsx            # 96×96 favicon via next/og ImageResponse (Google wants more than 48px)
 │   └── apple-icon.tsx      # 180×180 apple-touch-icon via next/og ImageResponse
 │
 ├── components/             # Atomic design — see "Component layers" below
@@ -71,6 +72,7 @@ Personal portfolio website for **Roger Moore A. Sangol**, Full-Stack Developer. 
 │
 └── lib/
     ├── utils.ts            # cn() utility (clsx + tailwind-merge)
+    ├── site.ts             # siteUrl, the canonical origin
     ├── nav-links.ts        # In-page nav links; each id must match a section id
     ├── github.ts           # Fetches + summarizes the public contribution calendar
     ├── tech-icons.ts       # Technology name -> logo URL
@@ -91,7 +93,7 @@ Imports only point downward: `app → organisms → molecules → atoms → lib 
 
 - **All content lives in `app/data.ts`** — experience, skills, education, bio, projects, and social links all live in the single `portfolioData` export. Never hardcode content in components. The SEO files (`layout.tsx`, `opengraph-image.tsx`) also read from `portfolioData`, so content edits propagate to metadata/JSON-LD automatically.
 - **`CONTENTS.md` is the human-readable source of truth for that content** — a mirror of `portfolioData` (profile, bio, experience, education, skills, projects, socials). When a content detail is wrong, fix `CONTENTS.md` first, then update `app/data.ts` (and any SEO metadata in `app/layout.tsx`) to match. Note: it reflects the site's own data only — not reconciled against LinkedIn, which blocks automated fetching (HTTP 999).
-- **All external asset URLs live in `public/svgs/index.ts` and `public/images/index.ts`** — import `svgs` or `images` from there instead of hardcoding URLs in components.
+- **All image and SVG URLs live in `public/svgs/index.ts` and `public/images/index.ts`** — import `svgs` or `images` from there instead of hardcoding URLs in components. Project screenshots are self-hosted in `public/images/projects/`. Leave a project's `image` out to show its tech logos instead, and give every image an `imageAlt` that describes what it shows.
 - **Theme system** — dark/light mode is class-based (`.dark` / `.light` on `<html>`), set before first paint by the inline script in `layout.tsx`, toggled by `<ThemeToggle>`, persisted in `localStorage`, with `prefers-color-scheme` as the fallback. **Use theme tokens, not hardcoded colors** (`bg-muted`, `text-muted-foreground`, `border-border`, or `var(--graph-2)` in SVG): the tokens in `globals.css` swap per theme, so components need no JS to be theme-aware. Dark values are defined once as `--dark-*` in `:root`; a new token must be mapped in both the `.dark` and `:root:not(.light)` blocks. The `dark:` variant follows the class too.
 - **Visual style: a GitHub-profile layout, kept flat.** Neutral surfaces, 1px `--border` hairlines, no shadows, blur, glass, or gradients. `--primary` (blue) is the only accent; the blue→pink `--brand-gradient` belongs to the logo mark alone. Filled buttons use `--primary-solid`, because the lighter dark-mode `--primary` fails contrast under white text. Radii: panel `rounded-xl`, cards `rounded-lg`, controls `rounded-md`.
 - **Type:** DM Sans for everything; JetBrains Mono (`font-mono`) only for code-like text: the handle, README path, dates, and the code card.
@@ -117,9 +119,11 @@ About · Experience · Skills · Projects · Activity · Contact
 
 SEO is handled entirely through Next.js App Router file conventions — there is no `next-sitemap` or third-party SEO lib.
 
-- **Canonical site URL is `https://www.murrzzz.xyz`.** It is hardcoded as a `siteUrl` const in `layout.tsx`, `robots.ts`, and `sitemap.ts` — if the domain changes, update **all three**.
-- `layout.tsx` exports a full `metadata` object (title template, description, keywords, `openGraph`, `twitter`, `robots`, `alternates.canonical`) plus two inline `application/ld+json` blocks: a `Person` and a `WebSite` schema, both populated from `portfolioData`.
-- `opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx` generate images at request/build time via `next/og`'s `ImageResponse` — they are **React components rendered to PNG**, not static image files. Keep them Edge-safe (inline styles only; no DOM/browser APIs). They render the brand monogram as inline `<svg>` using `LOGO_R_PATH` from `lib/logo.ts` (the same path `components/atoms/logo.tsx` uses), so the mark stays identical across favicon, apple-icon, OG, navbar, and footer — edit the geometry in `lib/logo.ts`, never in one route.
+- **Canonical site URL is `https://www.murrzzz.xyz`**, defined once as `siteUrl` in `lib/site.ts`.
+- **Search title, description and site name live in `portfolioData.seo`.** Keep the title at 60 characters or fewer and the description under about 160, so Google doesn't cut them off.
+- **Update `portfolioData.updatedAt` when site content changes.** It feeds the sitemap's `lastmod` and the `dateModified` in the structured data. Never use the build time: Google stops trusting dates that don't match real edits.
+- `layout.tsx` exports the `metadata` object (title template, description, `openGraph`, `twitter`, `robots`, `alternates.canonical`). `structured-data.ts` builds one JSON-LD graph from `portfolioData`: a `ProfilePage` whose `mainEntity` is the `Person`, plus the `WebSite` that gives Google the site name. Only include facts that are visible on the page.
+- `opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx` generate images at request/build time via `next/og`'s `ImageResponse` — they are **React components rendered to PNG**, not static image files. Use inline styles only, no DOM/browser APIs. `opengraph-image.tsx` reads the profile photo from `public/` at build time. They render the brand monogram as inline `<svg>` using `LOGO_R_PATH` from `lib/logo.ts` (the same path `components/atoms/logo.tsx` uses), so the mark stays identical across favicon, apple-icon, OG, navbar, and footer — edit the geometry in `lib/logo.ts`, never in one route.
 - `robots.ts` and `sitemap.ts` return `MetadataRoute.Robots` / `MetadataRoute.Sitemap` and are served at `/robots.txt` and `/sitemap.xml`.
 
 ## Commands

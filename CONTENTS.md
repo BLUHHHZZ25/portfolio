@@ -18,11 +18,17 @@
 | Resume | [roger_2026.pdf](https://fmblbxbwvaemmzhuiwou.supabase.co/storage/v1/object/public/portfolio/roger_2026.pdf) |
 | Calendly | https://calendly.com/rogermooresangol |
 
+### Search listing
+- **Site name:** Roger Moore Sangol
+- **Title:** Roger Moore Sangol – Full-Stack Developer in the Philippines
+- **Description:** Full-Stack Developer in Caloocan City, Philippines, building React Native apps, Next.js websites and FastAPI backends. Open to full-time and freelance work.
+- **Content last updated:** 2026-12-31
+
 ### Social
 - **GitHub:** https://github.com/BLUHHHZZ25
 - **LinkedIn:** https://www.linkedin.com/in/roger-moore-sangol-885520275/
 - **Facebook:** https://www.facebook.com/roger.sangol/
-- **Instagram:** https://www.instagram.com/_murrzzz/?hl=en
+- **Instagram:** https://www.instagram.com/_murrzzz/
 
 ### Bio
 Full-Stack Developer specializing in React Native, Next.js, and cloud-based microservices. I create scalable, high-performance mobile and web applications with a strong focus on user experience and practical solutions. I also build websites using WordPress, Elementor, and other modern website builders.
@@ -77,14 +83,14 @@ Built a cloud-based Point-of-Sale (POS) system for a milk tea and coffee shop in
 - **Link:** https://cafe.murrzzz.xyz
 
 ### Portfolio Website
-This portfolio — built with Next.js 16 App Router, React 19, TailwindCSS v4, and Framer Motion. Features dark/light theming, animated particles, and a responsive layout optimized for all screen sizes.
-- **Stack:** Next.js, TypeScript, TailwindCSS, Framer Motion
+This portfolio — built with Next.js 16 App Router, React 19, TailwindCSS v4, and GSAP. Features dark/light theming, a live GitHub contribution graph, and a responsive layout optimized for all screen sizes.
+- **Stack:** Next.js, TypeScript, TailwindCSS, GSAP
 - **Link:** https://www.murrzzz.xyz
 
 ### Ace Tech Electronics
 Developed a fully responsive business website using WordPress and Elementor for a local company in the Philippines. The site allows customers to easily book services and inquire about products for sale, helping the business streamline customer interactions and increase engagement.
 - **Stack:** WordPress, Elementor, CSS, HTML
-- **Link:** https://upsavr.ph/
+- **Link:** https://upsavr.ph/ _(as of 2026-12-31 this shows a newer site built with Framer, so the card shows tech logos instead of a screenshot)_
 
 ## Skills
 
