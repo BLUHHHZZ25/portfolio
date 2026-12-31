@@ -2,6 +2,7 @@ import { images } from "@/public/images"
 
 export const portfolioData = {
   name: "Roger Moore A. Sangol",
+  shortName: "Roger Sangol",
   title: "Full-Stack Developer",
   tagline: "React Native, Next.js, and cloud-based microservices",
   location: "Bagong Silang, Caloocan City, Philippines",

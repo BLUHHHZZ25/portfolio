@@ -9,6 +9,7 @@
 | Field | Value |
 |-------|-------|
 | Name | Roger Moore A. Sangol |
+| Short name | Roger Sangol _(beside the logo)_ |
 | Title | Full-Stack Developer |
 | Tagline | React Native, Next.js, and cloud-based microservices _(from the bio's first sentence)_ |
 | Location | Bagong Silang, Caloocan City, Philippines |
