@@ -73,10 +73,35 @@ A full-featured ride-hailing platform with real-time rider tracking, route polyl
 - **Stack:** React Native, TypeScript, Redux, FastAPI, AWS, PostgreSQL
 - **Link:** https://play.google.com/store/apps/details?id=com.rapidoo_riderapp.production
 
-### eCommerce & Business Websites
-Custom eCommerce and business sites built for PH and international clients using Next.js, WordPress, and Webflow — with on-page SEO, performance optimization, and full responsiveness.
-- **Stack:** Next.js, WordPress, TailwindCSS, MySQL, Webflow
-- **Link:** _(none — placeholder `#`)_
+### Tala Notes
+A workspace for notes, plans and databases, alone or with a team. People edit the same page together and see each other's cursors live, and one set of rows can be viewed eight ways, including board, table, calendar and timeline.
+- **Stack:** Next.js, TypeScript, Supabase, Yjs, TailwindCSS
+- **Link:** _(none yet — placeholder `#`)_
+
+### Sukli Budget Tracker
+A budget tracker that shows what you earned, what you spent and what you spent it on, by day, week and month. Type an entry like a text message, such as “grab 180 yesterday”, and it works out the category and date. Works offline, with or without an account.
+- **Stack:** React, TypeScript, Vite, PostgreSQL, Better Auth
+- **Link:** https://sukli-brown.vercel.app
+
+### Mini World Shooter
+A 4 against 4 first-person shooter that runs in the browser, on a laptop or a phone. It has online matches, private lobbies, bots, eight maps and a co-op story mode for up to four players.
+- **Stack:** Next.js, TypeScript, Three.js, Socket.IO
+- **Link:** https://mini-world-shooter.onrender.com _(free Render plan: sleeps when idle, so the first visit can be slow or fail)_
+
+### JIOMTC Attendance System
+Attendance and membership management for a church. Members check in by scanning a QR code at the door, and leaders manage services, groups and house churches, with each role seeing only what it should.
+- **Stack:** Next.js, TypeScript, Supabase, TailwindCSS, TanStack Query
+- **Link:** https://attendance.jiomtc.online
+
+### Tala Office
+A live 3D office that shows what Claude Code agents are doing. Each session gets a character at a desk, and helpers walk in and sit down when work is handed to them. Comes with 33 customizable characters and 12 themes.
+- **Stack:** React, TypeScript, Three.js, Node.js, Vite
+- **Link:** _(none yet — placeholder `#`)_
+
+### Chords Book
+Chord sheets for guitar, ukulele and piano that you can transpose, simplify, autoscroll and listen to. Players can write their own sheets, keep them private, or import them from ChordPro files.
+- **Stack:** Next.js, TypeScript, Supabase, TailwindCSS
+- **Link:** _(none yet — placeholder `#`)_
 
 ### Juan Cafe Point of Sale
 Built a cloud-based Point-of-Sale (POS) system for a milk tea and coffee shop in the Philippines using Next.js, PostgreSQL, Tailwind CSS, and Supabase. The system streamlines order management, inventory tracking, and sales reporting, improving operational efficiency.
@@ -92,6 +117,11 @@ This portfolio — built with Next.js 16 App Router, React 19, TailwindCSS v4, a
 Developed a fully responsive business website using WordPress and Elementor for a local company in the Philippines. The site allows customers to easily book services and inquire about products for sale, helping the business streamline customer interactions and increase engagement.
 - **Stack:** WordPress, Elementor, CSS, HTML
 - **Link:** https://upsavr.ph/ _(as of 2026-12-31 this shows a newer site built with Framer, so the card shows tech logos instead of a screenshot)_
+
+### eCommerce & Business Websites
+Custom eCommerce and business sites built for PH and international clients using Next.js, WordPress, and Webflow — with on-page SEO, performance optimization, and full responsiveness.
+- **Stack:** Next.js, WordPress, TailwindCSS, MySQL, Webflow
+- **Link:** _(none — placeholder `#`)_
 
 ## Skills
 
