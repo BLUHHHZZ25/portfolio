@@ -5,6 +5,7 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/atoms/br
 import { Button } from "@/components/atoms/button"
 import { IconLink } from "@/components/atoms/icon-link"
 import { LocalTime } from "@/components/atoms/local-time"
+import { LookAtCursor } from "@/components/atoms/look-at-cursor"
 import { StatusDot } from "@/components/atoms/status-dot"
 import { githubLogin } from "@/lib/github"
 import { images } from "@/public/images"
@@ -32,17 +33,19 @@ export function ProfileSidebar() {
       className="lg:sticky lg:top-14 lg:max-h-[calc(100dvh-3.5rem)] lg:-mx-1 lg:self-start lg:overflow-y-auto lg:px-1 lg:py-8 lg:[scrollbar-width:thin]"
     >
       <div className="flex items-center gap-4 lg:block">
-        {/* The source photo is full-length, so zoom in on the face. */}
-        <div className="relative size-24 shrink-0 overflow-hidden rounded-full border border-border sm:size-28 lg:size-56 [@media(max-height:860px)]:lg:size-36">
-          <Image
-            src={images.avatar}
-            alt={`Portrait of ${name}`}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(max-width: 1024px) 280px, 560px"
-            className="origin-[44%_12%] scale-[2.2] object-cover"
-          />
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-full border border-border bg-[var(--primary-solid)] sm:size-28 lg:size-56 [@media(max-height:860px)]:lg:size-36">
+          {/* A little wider than the circle, so turning the photo never shows its bottom edge. */}
+          <LookAtCursor className="absolute -inset-x-[5%] top-0 aspect-square">
+            <Image
+              src={images.avatar}
+              alt={`Portrait of ${name}`}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(max-width: 1023px) 124px, 247px"
+              className="object-cover"
+            />
+          </LookAtCursor>
         </div>
         <div className="min-w-0 lg:mt-5">
           <h1 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">{name}</h1>

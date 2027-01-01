@@ -39,6 +39,7 @@ Personal portfolio website for **Roger Moore A. Sangol**, Full-Stack Developer. 
 │   │   ├── fallback-image.tsx         # next/image that swaps to a placeholder if it fails to load (client)
 │   │   ├── route-map.tsx              # Banner artwork: SVG street map with a delivery route
 │   │   ├── copy-button.tsx, local-time.tsx   # (client)
+│   │   ├── look-at-cursor.tsx         # Tilts the profile photo toward the mouse (client)
 │   │   ├── gsap-reveal.tsx            # Scroll-reveal wrapper; animates [data-reveal] descendants (client)
 │   │   └── badge.tsx, card.tsx, separator.tsx, generate-text-effect.tsx, gradient-text.tsx, particles.tsx   # UNUSED
 │   │
@@ -102,6 +103,7 @@ Imports only point downward: `app → organisms → molecules → atoms → lib 
 - **GitHub activity is real data, never hardcoded.** `getContributions()` reads the public calendar page on GitHub (the API needs a token for it), so `/` is ISR and revalidates every six hours. It returns `null` on any failure and `activity.tsx` then shows a link to the profile instead. If the graph disappears in production, GitHub's markup probably changed: fix `parseContributions()`.
 - **Heatmap colors** (`--graph-0..4`) are a one-hue ramp checked for contrast and even steps in each theme. Don't swap in arbitrary blues.
 - **Animation conventions:** `gsap-reveal.tsx` is the only file that uses GSAP, and it loads it with `import()` once the page is idle. Don't import `gsap` at the top of a file: that puts about 45 KB back into the initial load. Reveals only ever hide elements that are still below the screen, because hiding visible content makes it flash. Tweens are gated on `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`, and CSS animations in `globals.css` each have a `prefers-reduced-motion` override.
+- **The profile photo turns toward the mouse** through `look-at-cursor.tsx`: one CSS transform on the whole photo, off for touch and reduced motion. It relies on the circle's `--primary-solid` background matching the photo's background, so the photo's edges can't be seen.
 - Use `cn()` from `lib/utils.ts` for conditional class merging. Order matters: put `text-<size>` **before** `leading-*`, because tailwind-merge drops a `leading-*` that comes before a font size.
 
 ## Section Order (page.tsx)
@@ -123,7 +125,7 @@ SEO is handled entirely through Next.js App Router file conventions — there is
 - **Search title, description and site name live in `portfolioData.seo`.** Keep the title at 60 characters or fewer and the description under about 160, so Google doesn't cut them off.
 - **Update `portfolioData.updatedAt` when site content changes.** It feeds the sitemap's `lastmod` and the `dateModified` in the structured data. Never use the build time: Google stops trusting dates that don't match real edits.
 - `layout.tsx` exports the `metadata` object (title template, description, `openGraph`, `twitter`, `robots`, `alternates.canonical`). `structured-data.ts` builds one JSON-LD graph from `portfolioData`: a `ProfilePage` whose `mainEntity` is the `Person`, plus the `WebSite` that gives Google the site name. Only include facts that are visible on the page.
-- `opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx` generate images at request/build time via `next/og`'s `ImageResponse` — they are **React components rendered to PNG**, not static image files. Use inline styles only, no DOM/browser APIs. `opengraph-image.tsx` reads the profile photo from `public/` at build time. They draw the block "R" from `LOGO_PATH` in `lib/logo.ts`, the same path `components/atoms/logo.tsx` uses, so the mark is identical in the favicon, apple-icon, OG image and navbar. Edit the shape in `lib/logo.ts`, never in one route. The name beside it is `portfolioData.shortName`.
+- `opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx` generate images at request/build time via `next/og`'s `ImageResponse` — they are **React components rendered to PNG**, not static image files. Use inline styles only, no DOM/browser APIs. `opengraph-image.tsx` reads the profile photo from `public/` at build time. The photo's flat background is `--primary-solid` (`#2563eb`) baked into `portrait.jpg`, so re-export it if that token changes. They draw the block "R" from `LOGO_PATH` in `lib/logo.ts`, the same path `components/atoms/logo.tsx` uses, so the mark is identical in the favicon, apple-icon, OG image and navbar. Edit the shape in `lib/logo.ts`, never in one route. The name beside it is `portfolioData.shortName`.
 - `robots.ts` and `sitemap.ts` return `MetadataRoute.Robots` / `MetadataRoute.Sitemap` and are served at `/robots.txt` and `/sitemap.xml`.
 
 ## Commands

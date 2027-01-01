@@ -12,9 +12,7 @@ export const alt = seo.title
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-// Same zoom on the face as the profile sidebar: scale 2.2 from 44% / 12%.
 const PHOTO = 320
-const ZOOM = 2.2
 
 export default async function OpengraphImage() {
   const photo = await readFile(join(process.cwd(), "public", images.avatar), "base64")
@@ -46,29 +44,13 @@ export default async function OpengraphImage() {
             <div style={{ marginTop: 20, fontSize: 40, color: "#6ea8ff" }}>{title}</div>
             <div style={{ marginTop: 16, fontSize: 28, lineHeight: 1.4, color: "#9aa5b1" }}>{tagline}</div>
           </div>
-          <div
-            style={{
-              display: "flex",
-              position: "relative",
-              width: PHOTO,
-              height: PHOTO,
-              borderRadius: PHOTO / 2,
-              border: "1px solid #2d3640",
-              overflow: "hidden",
-            }}
-          >
-            <img
-              src={`data:image/jpeg;base64,${photo}`}
-              alt=""
-              width={PHOTO * ZOOM}
-              height={PHOTO * ZOOM}
-              style={{
-                position: "absolute",
-                left: -PHOTO * (ZOOM - 1) * 0.44,
-                top: -PHOTO * (ZOOM - 1) * 0.12,
-              }}
-            />
-          </div>
+          <img
+            src={`data:image/jpeg;base64,${photo}`}
+            alt=""
+            width={PHOTO}
+            height={PHOTO}
+            style={{ borderRadius: PHOTO / 2 }}
+          />
         </div>
 
         <div style={{ display: "flex", paddingTop: 28, borderTop: "1px solid #2d3640", fontSize: 26, color: "#9aa5b1" }}>

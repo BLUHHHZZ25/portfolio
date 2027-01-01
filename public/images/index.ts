@@ -1,6 +1,6 @@
 export const images = {
-  // Self-hosted copy of the GitHub avatar, so the main photo can't go down with a remote host.
-  avatar: "/images/avatar.jpg",
+  // Headshot on a flat --primary-solid blue, so one file suits both themes and the share card.
+  avatar: "/images/portrait.jpg",
   projects: {
     agentsVirtualOffice: "/images/projects/agents-virtual-office.jpg",
     chordsBook: "/images/projects/chords-book.jpg",

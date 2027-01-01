@@ -23,7 +23,7 @@
 - **Site name:** Roger Moore Sangol
 - **Title:** Roger Moore Sangol – Full-Stack Developer in the Philippines
 - **Description:** Full-Stack Developer in Caloocan City, Philippines, building React Native apps, Next.js websites and FastAPI backends. Open to full-time and freelance work.
-- **Content last updated:** 2026-12-31
+- **Content last updated:** 2027-01-01
 
 ### Social
 - **GitHub:** https://github.com/BLUHHHZZ25

@@ -9,7 +9,7 @@ export const portfolioData = {
   timeZone: "Asia/Manila",
   // Date of the last real content change. Search engines read it from the sitemap
   // and structured data, so update it when you edit this file.
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-01",
   seo: {
     siteName: "Roger Moore Sangol",
     title: "Roger Moore Sangol – Full-Stack Developer in the Philippines",
